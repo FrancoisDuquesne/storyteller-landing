@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Remarkable Storyteller</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@1,900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:      #F4912A;
+      --orange-glow: rgba(244, 145, 42, 0.18);
+      --gold:        #F5C84A;
+      --bg:          #ffffff;
+      --bg-2:        #f6f4f1;
+      --bg-3:        #eeebe7;
+      --border:      #e0dbd4;
+      --border-2:    #d0cbc4;
+      --text:        #1a1714;
+      --muted:       #a09890;
+      --dim:         #6a6460;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* subtle grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9000;
+      opacity: .35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      mix-blend-mode: multiply;
+    }
+
+    /* ─── REVEAL ─────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+    .d4 { transition-delay: .4s; }
+    .d5 { transition-delay: .5s; }
+
+    /* ─── HERO ───────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 80px;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 38%, rgba(244,145,42,.07) 0%, transparent 68%),
+        var(--bg);
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(13px, 2.4vw, 20px);
+      letter-spacing: .45em;
+      color: var(--orange);
+      margin-bottom: 2px;
+      animation: fadeUp .85s ease both .1s;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(74px, 17.5vw, 210px);
+      line-height: .82;
+      background: linear-gradient(150deg, var(--gold) 0%, var(--orange) 48%, #E0721A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 28px;
+      padding-bottom: 50px;
+      animation: fadeUp .85s ease both .25s;
+    }
+
+    .hero-tagline {
+      font-size: clamp(10px, 1.7vw, 13px);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 52px;
+      animation: fadeUp .85s ease both .4s;
+    }
+
+    .email-block {
+      width: 100%;
+      max-width: 360px;
+      animation: fadeUp .85s ease both .55s;
+    }
+
+    .email-label-txt {
+      font-size: 10px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .email-input {
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--bg);
+      border: 1px solid var(--border-2);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .25s;
+      margin-bottom: 10px;
+    }
+    .email-input:focus { border-color: rgba(244,145,42,.45); }
+    .email-input::placeholder { color: var(--muted); }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--orange);
+      border: none;
+      border-radius: 6px;
+      color: #0c0c0b;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(244,145,42,.3);
+    }
+    .btn:active { transform: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ─── SHARED LAYOUT ──────────────────────── */
+    .wrap { max-width: 880px; margin: 0 auto; }
+
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 9vw, 100px);
+      letter-spacing: .05em;
+      text-align: center;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .sec-sub {
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+      margin-bottom: 72px;
+    }
+
+    /* ─── FEATURES / TIMELINE ────────────────── */
+    .features {
+      padding: 100px 40px 120px;
+      position: relative;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(244,145,42,.35) 7%,
+        rgba(244,145,42,.35) 93%,
+        transparent
+      );
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      margin-bottom: 80px;
+    }
+    .tl-row:last-child { margin-bottom: 0; }
+
+    .tl-cell {
+      display: flex;
+      flex-direction: column;
+    }
+    .tl-cell.left  { align-items: flex-end;  text-align: right; padding-right: 44px; }
+    .tl-cell.right { align-items: flex-start; text-align: left;  padding-left: 44px; }
+    .tl-cell.empty { pointer-events: none; }
+
+    .tl-mid {
+      display: flex;
+      justify-content: center;
+      padding-top: 10px;
+    }
+    .tl-dot {
+      width: 13px;
+      height: 13px;
+      background: var(--orange);
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(244,145,42,.6);
+    }
+
+    .tl-photo {
+      width: 130px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tl-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 27px;
+      letter-spacing: .1em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .tl-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--dim);
+      max-width: 340px;
+    }
+    .tl-cell.left .tl-desc { margin-left: auto; }
+
+    /* ─── SCHEDULE ───────────────────────────── */
+    .schedule {
+      padding: 120px 24px;
+      background: var(--bg-2);
+    }
+
+    .sched-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 14px 26px;
+      margin-bottom: 10px;
+      transition: border-color .25s;
+    }
+    .sched-row:hover { border-color: rgba(244,145,42,.28); }
+
+    .wk-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 12px;
+      letter-spacing: .15em;
+      color: var(--muted);
+      min-width: 54px;
+      flex-shrink: 0;
+    }
+
+    .chap {
+      flex: 1;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .chap em {
+      font-style: normal;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .tags { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+
+    .tag {
+      padding: 4px 13px;
+      border-radius: 100px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .tag-def {
+      background: rgba(0,0,0,.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .tag-hot {
+      background: var(--orange);
+      color: #0c0c0b;
+    }
+
+    /* ─── PRICE ──────────────────────────────── */
+    .price { padding: 120px 24px; }
+
+    .price-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .p-card {
+      border-radius: 18px;
+      padding: 44px 20px 36px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      transition: transform .25s;
+    }
+    .p-card:hover { transform: translateY(-5px); }
+    .p-card.featured {
+      border-color: var(--orange);
+      background: linear-gradient(148deg, rgba(244,145,42,.1) 0%, rgba(244,145,42,.03) 100%);
+      box-shadow: 0 0 44px rgba(244,145,42,.13), inset 0 1px 0 rgba(244,145,42,.2);
+    }
+
+    .p-amt {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 62px;
+      letter-spacing: .02em;
+      line-height: 1;
+    }
+    .p-card.featured .p-amt { color: var(--orange); }
+    .p-card:not(.featured) .p-amt { color: var(--muted); }
+
+    .p-date {
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .p-badge {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 8px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid rgba(244,145,42,.4);
+      border-radius: 100px;
+      padding: 5px 12px;
+    }
+
+    /* ─── INSTRUCTOR ─────────────────────────── */
+    .instructor {
+      padding: 120px 24px;
+      background: var(--bg-2);
+    }
+
+    .inst-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 72px;
+      align-items: start;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .inst-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .inst-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 56px);
+      letter-spacing: .08em;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 30px;
+    }
+
+    .inst-bio { font-size: 15px; line-height: 1.9; color: var(--dim); }
+    .inst-bio p { margin-bottom: 14px; }
+    .inst-bio p:last-child { margin-bottom: 0; }
+
+    /* ─── BRANDS ─────────────────────────────── */
+    .brands { padding: 80px 24px 100px; }
+
+    .brand-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 28px 52px;
+      margin-top: 56px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: default;
+      transition: color .25s;
+    }
+    .brand:hover { color: var(--dim); }
+
+    /* divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border-2) 20%, var(--border-2) 80%, transparent);
+      margin: 0 auto;
+      max-width: 860px;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 680px) {
+      .timeline::before { display: none; }
+
+      .tl-row {
+        grid-template-columns: 24px 1fr;
+        grid-template-rows: auto;
+        margin-bottom: 48px;
+      }
+
+      .tl-mid {
+        grid-column: 1;
+        grid-row: 1;
+        justify-content: center;
+        padding-top: 8px;
+      }
+
+      .tl-cell.left,
+      .tl-cell.right {
+        grid-column: 2;
+        grid-row: 1;
+        align-items: flex-start;
+        text-align: left;
+        padding: 0 0 0 16px;
+      }
+
+      .tl-cell.left .tl-desc { margin-left: 0; }
+      .tl-cell.empty { display: none; }
+
+      .sched-row {
+        border-radius: 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .price-cards { grid-template-columns: 1fr; max-width: 260px; }
+
+      .inst-grid { grid-template-columns: 1fr; gap: 40px; }
+      .inst-photo { max-width: 240px; }
+    }
+
+    @media (max-width: 400px) {
+      .hero-title { font-size: 68px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HERO ══════════════════════════════════ -->
+  <section class="hero">
+    <p class="hero-eyebrow">The Remarkable</p>
+    <h1 class="hero-title">Storyteller</h1>
+    <p class="hero-tagline">6 weeks to improve your content creation skills</p>
+
+    <div class="email-block">
+      <p class="email-label-txt">Be the first to know</p>
+      <input class="email-input" type="email" placeholder="you@example.com" aria-label="Email address">
+      <button class="btn" type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURES / TIMELINE ═══════════════════ -->
+  <section class="features">
+    <div class="timeline">
+
+      <!-- 1 → LEFT + photo -->
+      <div class="tl-row reveal">
+        <div class="tl-cell left">
+          <img class="tl-photo" src="https://picsum.photos/seed/tlhero1/260/260" alt="Find your voice">
+          <h3 class="tl-heading">Find Your Voice</h3>
+          <p class="tl-desc">Gain the tools to be your authentic, unique self. The internet will thank you.</p>
+        </div>
+        <div class="tl-mid"><span class="tl-dot"></span></div>
+        <div class="tl-cell empty right"></div>
+      </div>
+
+      <!-- 2 → RIGHT + photo -->
+      <div class="tl-row reveal d1">
+        <div class="tl-cell empty left"></div>
+        <div class="tl-mid"><span class="tl-dot"></span></div>
+        <div class="tl-cell right">
+          <img class="tl-photo" src="https://picsum.photos/seed/tlhero2/260/260" alt="Make creating fun">
+          <h3 class="tl-heading">Make Creating Fun</h3>
+          <p class="tl-desc">Learn the habits that make video making frictionless. Merge your craft with your lifestyle.</p>
+        </div>
+      </div>
+
+      <!-- 3 → LEFT -->
+      <div class="tl-row reveal d2">
+        <div class="tl-cell left">
+          <h3 class="tl-heading">Use What You Have</h3>
+          <p class="tl-desc">Remarkable storytellers convey emotion, no matter what tool they use to film with.</p>
+        </div>
+        <div class="tl-mid"><span class="tl-dot"></span></div>
+        <div class="tl-cell empty right"></div>
+      </div>
+
+      <!-- 4 → RIGHT -->
+      <div class="tl-row reveal d3">
+        <div class="tl-cell empty left"></div>
+        <div class="tl-mid"><span class="tl-dot"></span></div>
+        <div class="tl-cell right">
+          <h3 class="tl-heading">Become an Artist</h3>
+          <p class="tl-desc">Live, breathe and experience life through your art. Eventually, get paid to be yourself.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ SCHEDULE ══════════════════════════════ -->
+  <section class="schedule">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Schedule</h2>
+      <p class="sec-sub reveal d1">6 weeks to become an original</p>
+
+      <div class="sched-row reveal">
+        <span class="wk-label">Week 1</span>
+        <span class="chap"><em>Chapter 1: </em>Your Unique Voice</span>
+        <div class="tags">
+          <span class="tag tag-def">Video Tutorial</span>
+          <span class="tag tag-def">Assignment</span>
+        </div>
+      </div>
+
+      <div class="sched-row reveal d1">
+        <span class="wk-label">Week 2</span>
+        <span class="chap"><em>Chapter 2: </em>Powerful Scriptwriting</span>
+        <div class="tags">
+          <span class="tag tag-def">Video Tutorial</span>
+          <span class="tag tag-def">Assignment</span>
+          <span class="tag tag-hot">Group Call</span>
+        </div>
+      </div>
+
+      <div class="sched-row reveal d2">
+        <span class="wk-label">Week 3</span>
+        <span class="chap"><em>Chapter 3: </em>Filming</span>
+        <div class="tags">
+          <span class="tag tag-def">Video Tutorial</span>
+          <span class="tag tag-hot">Workshop</span>
+        </div>
+      </div>
+
+      <div class="sched-row reveal d3">
+        <span class="wk-label">Week 4</span>
+        <span class="chap"><em>Chapter 4: </em>Editing</span>
+        <div class="tags">
+          <span class="tag tag-def">Video Tutorial</span>
+          <span class="tag tag-def">Assignment</span>
+        </div>
+      </div>
+
+      <div class="sched-row reveal d4">
+        <span class="wk-label">Week 5</span>
+        <span class="chap"><em>Chapter 5: </em>Storytelling Tricks</span>
+        <div class="tags">
+          <span class="tag tag-def">Video Tutorial</span>
+          <span class="tag tag-def">Assignment</span>
+        </div>
+      </div>
+
+      <div class="sched-row reveal d5">
+        <span class="wk-label">Week 6</span>
+        <span class="chap"><em>Chapter 6: </em>The Creative Journey</span>
+        <div class="tags">
+          <span class="tag tag-def">Video Tutorial</span>
+          <span class="tag tag-def">Assignment</span>
+          <span class="tag tag-hot">Group Call</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PRICE ═════════════════════════════════ -->
+  <section class="price">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Price</h2>
+      <p class="sec-sub reveal d1">An investment in yourself</p>
+
+      <div class="price-cards">
+        <div class="p-card featured reveal">
+          <div class="p-amt">799$</div>
+          <div class="p-date">July 1st Starts</div>
+          <div class="p-badge">First Cohort Price</div>
+        </div>
+        <div class="p-card reveal d1">
+          <div class="p-amt">1199$</div>
+          <div class="p-date">Sept 15th Starts</div>
+        </div>
+        <div class="p-card reveal d2">
+          <div class="p-amt">1499$</div>
+          <div class="p-date">Nov 15th Starts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INSTRUCTOR ════════════════════════════ -->
+  <section class="instructor">
+    <div class="inst-grid">
+      <img
+        class="inst-photo reveal"
+        src="https://picsum.photos/seed/arnaud77/520/650"
+        alt="Arnaud Duquesne"
+      >
+      <div class="reveal d1">
+        <h2 class="inst-name">Arnaud Duquesne</h2>
+        <div class="inst-bio">
+          <p>Turned video creating into his passion, his art, and his job.</p>
+          <p>Capturing people's attention online has opened doors to a rich and creative life.</p>
+          <p>He has more than 10 years of experience and has exported more than 2000 videos.</p>
+          <p>He'd do this even if nobody paid him to, but it turns out people do.</p>
+          <p>He wants to see more original content on his feed, so he is now dedicated to teaching the craft of storytelling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BRANDS ════════════════════════════════ -->
+  <section class="brands">
+    <div class="wrap">
+      <div class="divider" style="margin-bottom:80px;"></div>
+      <h2 class="sec-title reveal" style="font-size: clamp(32px,6vw,72px);">Brands Believe in Storytelling</h2>
+      <div class="brand-list">
+        <span class="brand reveal">Unicef</span>
+        <span class="brand reveal d1">Velez</span>
+        <span class="brand reveal d2">LG Electronics</span>
+        <span class="brand reveal d3">Adidas</span>
+        <span class="brand reveal d4">Old Parr</span>
+        <span class="brand reveal d5">CopArturo</span>
+        <span class="brand reveal">Corona</span>
+        <span class="brand reveal d1">I+PTV</span>
+        <span class="brand reveal d2">Nestlé</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
